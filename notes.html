@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes | Student Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Amaranth;
+            background: #f0f4ff;
+            color: #2d3748;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: rgb(4, 4, 63);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .subject-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .subject-btn {
+            padding: 18px 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 14px;
+            background: white;
+            color: #4a5568;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+
+        .subject-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .subject-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .notes-panel {
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            min-height: 250px;
+            --accent: #667eea;
+        }
+
+        .welcome {
+            text-align: center;
+            padding: 50px 0;
+            color: #718096;
+        }
+
+        .welcome h2 {
+            margin-bottom: 10px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #subjectTitle {
+            color: var(--accent);
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .notes-list {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .note-card {
+            background: #f7f9ff;
+            border-left: 6px solid var(--accent);
+            border-radius: 10px;
+            padding: 16px 20px;
+            position: relative;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .note-card h3 {
+            margin-bottom: 6px;
+            color: var(--accent);
+        }
+
+        .note-card p {
+            line-height: 1.6;
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .note-form {
+            border-top: 2px dashed #cbd5e0;
+            padding-top: 20px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .note-form input,
+        .note-form textarea {
+            padding: 10px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .note-form input:focus,
+        .note-form textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .note-form button {
+            padding: 12px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .note-form button:hover {
+            opacity: 0.85;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #718096;
+        }
+        .nav {
+            background: grey;
+            padding: 10px 20px 10px 20px;
+            border-radius: 20px;
+            color: white;
+            display: flex;
+            align-items: center;
+            /* position: relative; */
+            position: relative;
+            bottom: 20px;
+            /* Distance from the bottom edge */
+            left: 50%;
+            transform: translateX(-50%);
+            /* margin-left: auto;
+            margin-right: auto; */
+            margin-bottom: 20px;
+            box-shadow: 0 12px 30px #7564e533;
+            max-width: 450px;
+            justify-content: center;
+            text-align: justify;
+            gap: 0px;
+            transition: box-shadow 0.3s ease-in-out;
+        }
+
+        .nav button {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 40px;
+            /* padding: 10px 20px; */
+            margin: 0px 15px;
+            cursor: pointer;
+            transition: background 0.2s ease-in;
+            border-radius: 10px;
+
+        }
+
+        .btn:hover {
+            background: #252a79;
+            border-radius: 10px;
+            /* border: 1px solid #4CAF50; */
+        }
+
+        .nav:hover {
+            box-shadow: 0 12px 30px #29292a;
+            transition: box-shadow 0.3s ease-in-out;
+        }
+
+
+
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>📚 My Notes</h1>
+        <p>Pick a subject to see your notes</p>
+    </header>
+
+    <main class="container">
+
+        <section class="subject-buttons">
+            <button class="subject-btn" data-subject="programming">💻 Programming Fundamentals</button>
+            <button class="subject-btn" data-subject="ict">🖥️ ICT</button>
+            <button class="subject-btn" data-subject="islamiyat">🕌 Islamiyat</button>
+            <button class="subject-btn" data-subject="physics">⚛️ Physics</button>
+            <button class="subject-btn" data-subject="maths">➗ Maths</button>
+            <button class="subject-btn" data-subject="pakstudies">🇵🇰 Pakistan Studies</button>
+        </section>
+
+        <section class="notes-panel" id="notesPanel">
+
+            <div class="welcome" id="welcome">
+                <h2>👆 Choose a subject</h2>
+                <p>Click any button above and your notes will appear here.</p>
+            </div>
+
+            <div id="notesContent" class="hidden">
+                <h2 id="subjectTitle"></h2>
+
+                <div id="notesList" class="notes-list"></div>
+
+                <form id="noteForm" class="note-form">
+                    <h3>➕ Add your own note</h3>
+                    <input type="text" id="noteTitle" placeholder="Note title" required>
+                    <textarea id="noteText" rows="3" placeholder="Write your note here..." required></textarea>
+                    <button type="submit">Save Note</button>
+                </form>
+            </div>
+
+        </section>
+    </main>
+
+     <section class=nav>
+       <button class="btn" onclick="window.location.href = 'homepg.html' ">🏠︎</button>
+        <button class="btn" onclick="window.location.href = 'ABOUT.html' ">𝓲</button>
+        <button class="btn" onclick="window.location.href = 'cgpa_calculator_page.html' ">⌨</button>
+        <button class="btn" onclick="window.location.href = 'vid.html' " >❄</button>
+        <button class="btn" onclick="window.location.href = 'notes.html' ">🗎</button>
+        <button class="btn" onclick="window.location.href = 'Login_page.html' ">❖</button>
+    </section>
+
+    <script>
+        const subjects = {
+            programming: {
+                title: "💻 Programming Fundamentals",
+                color: "#3182ce",
+                notes: [
+                    { title: "What is an Algorithm?", text: "An algorithm is a step-by-step set of instructions to solve a problem. Example: the steps to make tea." },
+                    { title: "Variables & Data Types", text: "A variable stores data. Common types: integer (whole numbers), float (decimals), string (text), boolean (true/false)." },
+                    { title: "Loops", text: "Loops repeat code. A 'for' loop runs a set number of times; a 'while' loop runs as long as a condition is true." },
+                    { title: "Conditions", text: "if / else statements let a program make decisions. Example: if marks >= 50 then print 'Pass', else print 'Fail'." },
+                    { title: "Functions", text: "A function is a reusable block of code that does one job. You can call it as many times as you need." }
+                ]
+            },
+
+            ict: {
+                title: "🖥️ ICT",
+                color: "#38a169",
+                notes: [
+                    { title: "Hardware vs Software", text: "Hardware is the physical parts of a computer (keyboard, monitor, CPU). Software is the programs that run on it." },
+                    { title: "Input & Output Devices", text: "Input devices send data in (keyboard, mouse, scanner). Output devices show results (monitor, printer, speakers)." },
+                    { title: "The Internet", text: "The Internet is a worldwide network of connected computers. The World Wide Web is the collection of websites we view on it." },
+                    { title: "Staying Safe Online", text: "Use strong passwords, do not share personal information, and never click on suspicious links." }
+                ]
+            },
+
+            islamiyat: {
+                title: "🕌 Islamiyat",
+                color: "#2f855a",
+                notes: [
+                    { title: "Five Pillars of Islam", text: "1. Shahada (faith)  2. Salah (prayer)  3. Zakat (charity)  4. Sawm (fasting in Ramadan)  5. Hajj (pilgrimage to Makkah)." },
+                    { title: "Six Articles of Faith", text: "Belief in Allah, the Angels, the Holy Books, the Prophets, the Day of Judgement, and Qadr (divine decree)." },
+                    { title: "The Holy Quran", text: "The Quran was revealed to Prophet Muhammad (PBUH) over about 23 years. It has 114 Surahs." },
+                    { title: "The Hijrah", text: "The Hijrah is the migration of the Prophet (PBUH) from Makkah to Madinah in 622 CE. It marks the start of the Islamic calendar." }
+                ]
+            },
+
+            physics: {
+                title: "⚛️ Physics",
+                color: "#dd6b20",
+                notes: [
+                    { title: "Speed Formula", text: "Speed = Distance ÷ Time. Measured in metres per second (m/s) or kilometres per hour (km/h)." },
+                    { title: "Newton's Laws of Motion", text: "1st: An object stays at rest or in motion unless a force acts on it. 2nd: F = m × a. 3rd: Every action has an equal and opposite reaction." },
+                    { title: "Energy", text: "Energy cannot be created or destroyed, only changed from one form to another. Kinetic energy = ½mv². Potential energy = mgh." },
+                    { title: "Ohm's Law", text: "Voltage (V) = Current (I) × Resistance (R). Voltage is measured in volts, current in amperes, resistance in ohms." }
+                ]
+            },
+
+            maths: {
+                title: "➗ Maths",
+                color: "#805ad5",
+                notes: [
+                    { title: "BODMAS Rule", text: "The order of operations: Brackets, Orders (powers), Division, Multiplication, Addition, Subtraction." },
+                    { title: "Pythagoras Theorem", text: "In a right-angled triangle: a² + b² = c², where c is the longest side (hypotenuse)." },
+                    { title: "Area Formulas", text: "Rectangle = length × width. Triangle = ½ × base × height. Circle = πr²." },
+                    { title: "Quadratic Formula", text: "For ax² + bx + c = 0, the solutions are x = (−b ± √(b² − 4ac)) ÷ 2a." }
+                ]
+            },
+
+            pakstudies: {
+                title: "🇵🇰 Pakistan Studies",
+                color: "#276749",
+                notes: [
+                    { title: "Allahabad Address (1930)", text: "Allama Iqbal presented the idea of a separate homeland for the Muslims of India in his address at Allahabad in 1930." },
+                    { title: "Pakistan Resolution (1940)", text: "Passed on 23 March 1940 at Lahore. It demanded independent states for the Muslim-majority areas of India." },
+                    { title: "Independence", text: "Pakistan came into being on 14 August 1947, with Quaid-e-Azam Muhammad Ali Jinnah as its first Governor-General." },
+                    { title: "Provinces & Capital", text: "Pakistan has four provinces: Punjab, Sindh, Khyber Pakhtunkhwa and Balochistan. The capital is Islamabad." }
+                ]
+            }
+        };
+
+  
+        const buttons = document.querySelectorAll(".subject-btn");
+        const panel = document.getElementById("notesPanel");
+        const welcome = document.getElementById("welcome");
+        const notesContent = document.getElementById("notesContent");
+        const subjectTitle = document.getElementById("subjectTitle");
+        const notesList = document.getElementById("notesList");
+        const noteForm = document.getElementById("noteForm");
+        const noteTitleInput = document.getElementById("noteTitle");
+        const noteTextInput = document.getElementById("noteText");
+
+    
+        let currentSubject = null;
+
+        
+        function getMyNotes(subjectKey) {
+            const saved = localStorage.getItem("myNotes-" + subjectKey);
+            if (saved) {
+                return JSON.parse(saved);   
+            }
+            return [];                   
+        }
+
+        function saveMyNotes(subjectKey, notesArray) {
+            localStorage.setItem("myNotes-" + subjectKey, JSON.stringify(notesArray));
+        }
+
+        function showSubject(subjectKey) {
+            currentSubject = subjectKey;
+            const subject = subjects[subjectKey];
+
+            welcome.classList.add("hidden");
+            notesContent.classList.remove("hidden");
+
+            subjectTitle.textContent = subject.title;
+            panel.style.setProperty("--accent", subject.color);
+
+            buttons.forEach(function (btn) {
+                btn.classList.remove("active");
+                if (btn.dataset.subject === subjectKey) {
+                    btn.classList.add("active");
+                    btn.style.background = subject.color;
+                } else {
+                    btn.style.background = "";
+                }
+            });
+
+            notesList.innerHTML = "";
+            subject.notes.forEach(function (note) {
+                notesList.appendChild(makeNoteCard(note.title, note.text, false, 0));
+            });
+
+            const myNotes = getMyNotes(subjectKey);
+            myNotes.forEach(function (note, index) {
+                notesList.appendChild(makeNoteCard(note.title, note.text, true, index));
+            });
+        }
+
+        function makeNoteCard(title, text, canDelete, index) {
+            const card = document.createElement("div");
+            card.className = "note-card";
+
+            const heading = document.createElement("h3");
+            heading.textContent = title;
+
+            const paragraph = document.createElement("p");
+            paragraph.textContent = text;
+
+            card.appendChild(heading);
+            card.appendChild(paragraph);
+
+            if (canDelete) {
+                const deleteBtn = document.createElement("button");
+                deleteBtn.className = "delete-btn";
+                deleteBtn.textContent = "🗑️";
+                deleteBtn.title = "Delete this note";
+                deleteBtn.addEventListener("click", function () {
+                    deleteNote(index);
+                });
+                card.appendChild(deleteBtn);
+            }
+
+            return card;
+        }
+
+        function deleteNote(index) {
+            const myNotes = getMyNotes(currentSubject);
+            myNotes.splice(index, 1);
+            saveMyNotes(currentSubject, myNotes);
+            showSubject(currentSubject);            
+        }
+
+        buttons.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                showSubject(btn.dataset.subject);
+            });
+        });
+
+        noteForm.addEventListener("submit", function (event) {
+            event.preventDefault();   
+
+            const myNotes = getMyNotes(currentSubject);
+            myNotes.push({
+                title: noteTitleInput.value,
+                text: noteTextInput.value
+            });
+            saveMyNotes(currentSubject, myNotes);
+
+            noteForm.reset();          
+            showSubject(currentSubject);
+        });
+    </script>
+</body>
+
+</html>

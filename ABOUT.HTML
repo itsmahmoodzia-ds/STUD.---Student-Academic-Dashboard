@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABOUT</title>
+    <style>
+        * {
+            font-family: Amaranth;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f4f6fb;
+            min-height: 100vh;
+            padding: 0;
+            margin: 0;
+        }
+
+        .heading {
+            text-align: center;
+            padding-top: 50px;
+        }
+
+        .heading h1 {
+            color: rgb(4, 4, 63);
+            font-size: 50px;
+            margin-bottom: 10px;
+            pointer-events: none;
+        }
+
+        .heading p {
+            color: grey;
+            font-size: 20px;
+            pointer-events: none;
+        }
+
+        .heading span {
+            color: rgb(4, 4, 63);
+            
+        }
+
+        .summary {
+            background: grey;
+            padding: 0px 20px 0px 20px;
+            border-radius: 20px;
+            color: white;
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 25px;
+            box-shadow: 0 12px 30px #7564e533;
+            max-width: 1000px;
+            justify-content: center;
+            text-align: justify;
+        }
+
+        .summary p {
+            padding: 0px;
+            color: white;
+            font-size: 23px;
+            pointer-events: none;
+        }
+        #message {
+            color: rgb(33, 32, 32);
+            font-size: 20px;
+              display: flex;
+            align-items: center;
+            margin-left: auto;
+            margin-right: auto;
+            justify-content: center;
+            margin-top: 0px;
+        }
+         .nav {
+            background: grey;
+            padding: 10px 20px 10px 20px;
+            border-radius: 20px;
+            color: white;
+            display: flex;
+            align-items: center;
+            /* position: relative; */
+            position: fixed;
+            bottom: 20px;
+            /* Distance from the bottom edge */
+            left: 50%;
+            transform: translateX(-50%);
+            /* margin-left: auto;
+            margin-right: auto; */
+            margin-bottom: 20px;
+            box-shadow: 0 12px 30px #7564e533;
+            max-width: 450px;
+            justify-content: center;
+            text-align: justify;
+            gap: 0px;
+            transition: box-shadow 0.3s ease-in-out;
+        }
+
+        .nav button {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 40px;
+            /* padding: 10px 20px; */
+            margin: 0px 15px;
+            cursor: pointer;
+            transition: background 0.2s ease-in;
+            border-radius: 10px;
+
+        }
+
+        .btn:hover {
+            background: #252a79;
+            border-radius: 10px;
+            /* border: 1px solid #4CAF50; */
+        }
+
+        .nav:hover {
+            box-shadow: 0 12px 30px #29292a;
+            transition: box-shadow 0.3s ease-in-out;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="heading">
+        <h1>ABOUT</h1>
+        <p>Here is a short Summary of <span><strong>STUD.</strong></span></p>
+        <div class="summary">
+            <p> &emsp;<strong>STUD.</strong> is a student academic portal built to make university life a little easier.
+                Instead of
+                juggling spreadsheets, paper records, and scattered notes, students get one simple place to see where
+                they stand and where they're heading in their studies.
+                <br>
+                <br>
+                &emsp;At its core, <strong>STUD.</strong> does three things well. Its <strong>CGPA calculator</strong>
+                lets you enter your grades and
+                credit hours and instantly shows your semester GPA and cumulative CGPA, so you can see how each course
+                affects your overall standing and plan ahead with confidence. Its attendance tracking keeps a clear
+                record for every course and shows your attendance percentage at a glance, so you never get caught off
+                guard by a shortage before exams. And its course tracking helps you keep tabs on the courses you're
+                currently enrolled in, the ones you've completed, and the ones still ahead, so your whole academic
+                journey stays organized in one view.
+                <br>
+                <br>
+                &emsp;I built <strong>STUD.</strong> because students shouldn't have to rely on manual calculations or
+                worry about
+                missing a requirement. Our goal is to be a reliable, simple, and student-friendly tool that helps every
+                learner stay informed, organized, and in control of their academic success.
+            </p>
+        </div>
+        
+    </div>
+    <span id="message"><p>All Rights Reserved | © 2026 <strong>STUD.</strong></p></span> 
+    <div class=nav>
+        <button class="btn" onclick="window.location.href = 'homepg.html' ">🏠︎</button>
+        <button class="btn" onclick="window.location.href = 'ABOUT.html' ">𝓲</button>
+        <button class="btn" onclick="window.location.href = 'cgpa_calculator_page.html' ">⌨</button>
+        <button class="btn" onclick="window.location.href = 'vid.html' " >❄</button>
+        <button class="btn" onclick="window.location.href = 'notes.html' ">🗎</button>
+        <button class="btn" onclick="window.location.href = 'Login_page.html' ">❖</button>
+    </div>
+</body>
+
+</html>

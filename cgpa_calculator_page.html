@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        * {
+            font-family: Amaranth;
+            box-sizing: border-box;
+
+        }
+
+        body {
+            background: #f4f6fb;
+            min-height: 100vh;
+            padding: 0;
+            margin: 0;
+        }
+
+        .main {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            pointer-events: none;
+        }
+
+        #start {
+            display: flex;
+            justify-content: left;
+           }
+
+        #start p {
+            color: grey;
+            padding: 40px;
+            margin: 0px;
+        }
+
+        .summary {
+            background: grey;
+            padding: 25px;
+            border-radius: 20px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 25px;
+            box-shadow: 0 12px 30px #7564e533;
+            max-width: 500px;
+            pointer-events: none;
+        }
+
+        .summary h2 {
+            margin: 0;
+            padding: 0;
+        }
+
+        .summary p {
+            font-size: 20px;
+        }
+
+        .courses {
+            background: grey;
+            padding: 10px 10px 10px 15px;
+            border-radius: 20px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 25px;
+            box-shadow: 0 12px 30px #7564e533;
+            max-width: 500px;
+            background: rgb(4, 4, 63);
+            max-width: 500px;
+       }
+        input {
+            background: antiquewhite;
+            border: 4px double rgb(4, 4, 63);
+            border-radius: 20px;
+            height: 40px;
+            min-width: 0;
+            max-width: 150px;
+            color: rgb(4, 4, 63);
+            cursor: text;
+            padding: 10px 10px 10px 10px;
+            margin: 10px;
+            font-size: 20px;
+        }
+
+        select {
+            background: antiquewhite;
+            border: 4px double rgb(4, 4, 63);
+            border-radius: 20px;
+            height: 40px;
+            min-width: 0;
+            max-width: 150px;
+            color: rgb(4, 4, 63);
+            cursor: text;
+            padding: 5px 10px 5px 10px;
+            margin: 10px;
+            font-size: 20px;
+            position: relative;
+            top: 2px;
+            bottom: 5px;
+
+        }
+
+        .remove {
+            padding: 6px 10px 6px 10px;
+            border-radius: 50%;
+            background: white;
+            color: grey;
+            margin-bottom: 10px;
+            position: relative;
+            top: -2px;
+            bottom: 5px;
+            cursor: pointer;
+
+        }
+        #gpa{
+            font-size: 30px;
+        }
+        #add-btn {
+            background: grey;
+            padding: 24px 35px 30px 35px;
+            border-radius: 20px;
+            color: white;
+            display: flex;
+            position: relative;
+            left: 47%;
+            bottom: 25%;
+            justify-content: center;
+            align-items: center;
+            /* margin-left: auto;
+            margin-right: auto; */
+            margin-bottom: 25px;
+            box-shadow: 0 12px 30px #7564e533;
+            max-width: 30px;
+            max-height: 30px;
+            border: none;
+            font-size: 50px;
+            cursor: pointer;
+        }
+
+        #calc-btn {
+            background: grey;
+            padding: 25px;
+            border-radius: 20px;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 25px;
+            box-shadow: 0 12px 30px #7564e533;
+            width: 500px;
+            font-size: 30px;
+            border: none;
+            cursor: pointer;
+        }
+         .nav {
+            background: grey;
+            padding: 10px 20px 10px 20px;
+            border-radius: 20px;
+            color: white;
+            display: flex;
+            align-items: center;
+            /* position: relative; */
+            position: relative;
+            bottom: 20px;
+            /* Distance from the bottom edge */
+            left: 50%;
+            transform: translateX(-50%);
+            /* margin-left: auto;
+            margin-right: auto; */
+            margin-bottom: 20px;
+            box-shadow: 0 12px 30px #7564e533;
+            max-width: 450px;
+            justify-content: center;
+            text-align: justify;
+            gap: 0px;
+            transition: box-shadow 0.3s ease-in-out;
+        }
+
+        .nav button {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 40px;
+            /* padding: 10px 20px; */
+            margin: 0px 15px;
+            cursor: pointer;
+            transition: background 0.2s ease-in;
+            border-radius: 10px;
+
+        }
+
+        .btn:hover {
+            background: #252a79;
+            border-radius: 10px;
+            /* border: 1px solid #4CAF50; */
+        }
+
+        .nav:hover {
+            box-shadow: 0 12px 30px #29292a;
+            transition: box-shadow 0.3s ease-in-out;
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="main">
+        <div id="start">
+            <h1>STUD.</h1>
+            <p>Calculate Your CGPA Effieciently </p>
+        </div>
+    </div>
+    <div class="summary">
+        <h2>Your Current CGPA</h2>
+        <p id="gpa">0.00</p>
+        <p>Out Of 4.00</p>
+    </div>
+    <div id="container">
+
+
+        <button id="calc-btn" onclick="calcCGPA()">
+            Calculate CGPA
+        </button>
+
+
+        <div class="courses">
+            <div class="course-row">
+                <input class="text-box" type="text" placeholder="Course">
+                <input type="text" placeholder="Credits" class="credit" min="1" max="6">
+                <select class="grade">
+                    <option value="4.0">A</option>
+                    <option value="3.7">A-</option>
+                    <option value="3.3">B+</option>
+                    <option value="3.0">B</option>
+                    <option value="2.7">B-</option>
+                    <option value="2.3">C+</option>
+                    <option value="2.0">C</option>
+                    <option value="1.0">D</option>
+                    <option value="0">F</option>
+                </select>
+                <button class="remove" onclick="removeSubject(this)">✖</button>
+            </div>
+
+
+        </div>
+
+
+
+    </div>
+
+    <button id="add-btn" onclick="addCourse()">
+        +
+    </button>
+    <section class=nav>
+        <button class="btn" onclick="window.location.href = 'homepg.html' ">🏠︎</button>
+        <button class="btn" onclick="window.location.href = 'ABOUT.html' ">𝓲</button>
+        <button class="btn" onclick="window.location.href = 'cgpa_calculator_page.html' ">⌨</button>
+        <button class="btn" onclick="window.location.href = 'vid.html' " >❄</button>
+        <button class="btn" onclick="window.location.href = 'notes.html' ">🗎</button>
+        <button class="btn" onclick="window.location.href = 'Login_page.html' ">❖</button>
+    </section>
+    <script>
+        function addCourse() {
+            const new_course = document.getElementById('container');
+            const alpha = document.createElement('div');
+            alpha.className = "courses";
+            alpha.innerHTML = `  <div class="course-row">
+            <input class="text-box" type="text" placeholder="Course">
+            <input type="text" placeholder="Credits" class="credit" min="1" max="6">
+            <select class="grade">
+                <option value="4.0">A</option>
+                <option value="3.7">A-</option>
+                <option value="3.3">B+</option>
+                <option value="3.0">B</option>
+                <option value="2.7">B-</option>
+                <option value="2.3">C+</option>
+                <option value="2.0">C</option>
+                <option value="1.0">D</option>
+                <option value="0">F</option>
+            </select>
+            <button class="remove" onclick="removeSubject(this)">✖</button>
+        </div>`
+            new_course.appendChild(alpha);
+        }
+
+        function removeSubject() {
+            const divs = document.querySelectorAll("div");
+            const current_div = divs.length;
+            if (current_div > 6) {
+                divs[current_div - 2].remove();
+            }
+
+        }
+
+
+        function calcCGPA() {
+            const credits = document.querySelectorAll('.credit');
+            const grades = document.querySelectorAll('.grade');
+            let totalPoints = 0;
+            let totalCredits = 0;
+
+            for (let i = 0; i < credits.length; i++) {
+
+                const credit = Number(credits[i].value);
+                const grade = Number(grades[i].value);
+
+
+
+                totalCredits += credit;
+                totalPoints += credit * grade;
+
+            }
+
+           
+
+            const gpa = totalPoints / totalCredits;
+            document.getElementById("gpa").innerText = gpa.toFixed(2);
+        }
+    </script>
+</body>
+
+</html> 

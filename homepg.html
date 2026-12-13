@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Amaranth;
+            background: #f4f6fb;
+            color: #1c2536;
+            padding: 24px;
+        }
+
+        .profile {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            background:rgb(4, 4, 63);
+            color: #fff;
+            padding: 32px;
+            border-radius: 12px;
+        }
+
+        .profile h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .profile p {
+            margin-top: 4px;
+        }
+
+        #photo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            background: #cbd5e1;
+            color: rgb(4, 4, 63);
+        }
+
+        .bottom {
+            display: flex;
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .box {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+        }
+
+        .box h2 {
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+
+        .timetable {
+            flex: 2;
+            min-width: 0;
+        }
+
+        .attendance {
+            flex: 1;
+        }
+
+        .scroll {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        th,
+        td {
+            border: 1px solid #d5dce6;
+            padding: 12px 8px;
+        }
+
+        th {
+            background: #e3eaf4;
+        }
+
+        .today {
+            background: #fff3c4;
+            font-weight: bold;
+        }
+
+        #ring {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .ring-center {
+            width: 136px;
+            height: 136px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #percent {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .legend {
+            list-style: none;
+            width: fit-content;
+            margin: 0 auto;
+        }
+
+        .legend li {
+            margin-top: 8px;
+        }
+
+        .dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .present {
+            background: #2e9e6a;
+        }
+
+        .absent {
+            background: #d9534f;
+        }
+
+        .leave {
+            background: #f0ad4e;
+        }
+         .nav {
+            background: grey;
+            padding: 10px 20px 10px 20px;
+            border-radius: 20px;
+            color: white;
+            display: flex;
+            align-items: center;
+            /* position: relative; */
+            position: relative;
+            bottom: 20px;
+            /* Distance from the bottom edge */
+            left: 50%;
+            transform: translateX(-50%);
+            /* margin-left: auto;
+            margin-right: auto; */
+            margin-bottom: 20px;
+            box-shadow: 0 12px 30px #7564e533;
+            max-width: 450px;
+            justify-content: center;
+            text-align: justify;
+            gap: 0px;
+            transition: box-shadow 0.3s ease-in-out;
+        }
+
+        .nav button {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 40px;
+            /* padding: 10px 20px; */
+            margin: 0px 15px;
+            cursor: pointer;
+            transition: background 0.2s ease-in;
+            border-radius: 10px;
+
+        }
+
+        .btn:hover {
+            background: #252a79;
+            border-radius: 10px;
+            /* border: 1px solid #4CAF50; */
+        }
+
+        .nav:hover {
+            box-shadow: 0 12px 30px #29292a;
+            transition: box-shadow 0.3s ease-in-out;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="profile">
+        <div>
+            <h1 id="name"></h1>
+            <p>Batch: <strong id="batch"></strong></p>
+            <p>Degree: <strong id="degree"></strong></p>
+            <p>Semester: <strong id="semester"></strong></p>
+        </div>
+        <img id="photo" src="C:\Users\mzia5\OneDrive\Desktop\ict project\STUD\Screenshot 2026-12-14 010608.png" alt="Student photo">
+    </header>
+
+    <main class="bottom">
+
+        <section class="box timetable">
+            <h2>Semester timetable</h2>
+            <div class="scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>9:00 – 10:30</th>
+                            <th>10:30 – 12:00</th>
+                            <th>12:30 – 2:00</th>
+                        </tr>
+                    </thead>
+                    <tbody id="timetable-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="box attendance">
+            <h2>Attendance record</h2>
+            <div id="ring">
+                <div class="ring-center">
+                    <span id="percent"></span>
+                    <small>Attendance</small>
+                </div>
+            </div>
+            <ul class="legend">
+                <li><span class="dot present"></span>Presents: <strong id="present"></strong></li>
+                <li><span class="dot absent"></span>Absents: <strong id="absent"></strong></li>
+                <li><span class="dot leave"></span>Leaves: <strong id="leave"></strong></li>
+            </ul>
+       
+    </main>
+     </section>
+        <section class=nav>
+        <button class="btn" onclick="window.location.href = 'homepg.html' ">🏠︎</button>
+        <button class="btn" onclick="window.location.href = 'ABOUT.html' ">𝓲</button>
+        <button class="btn" onclick="window.location.href = 'cgpa_calculator_page.html' ">⌨</button>
+        <button class="btn" onclick="window.location.href = 'vid.html' " >❄</button>
+        <button class="btn" onclick="window.location.href = 'notes.html' ">🗎</button>
+        <button class="btn" onclick="window.location.href = 'Login_page.html' ">❖</button>
+    </section>
+    <script>
+        const student = {
+            name: "Mahmood Zia",
+            batch: "2026 - 2029",
+            degree: "BS Data Science",
+            semester: "1st"
+        };
+
+        const attendance = {
+            present: 42,
+            absent: 5,
+            leave: 3
+        };
+
+        const timetable = [
+            ["Monday", "Web Engineering", "Database Lab", "Free"],
+            ["Tuesday", "Artificial Int.", "Web Engineering", "Software Eng."],
+            ["Wednesday", "Info Security", "Free", "Artificial Int."],
+            ["Thursday", "Software Eng.", "Info Security", "Web Lab"],
+            ["Friday", "AI Lab", "Technical Writing", "Free"]
+        ];
+
+        document.getElementById("name").textContent = student.name;
+        document.getElementById("batch").textContent = student.batch;
+        document.getElementById("degree").textContent = student.degree;
+        document.getElementById("semester").textContent = student.semester;
+
+        const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        const today = days[new Date().getDay()];
+        const tableBody = document.getElementById("timetable-body");
+
+        for (let i = 0; i < timetable.length; i++) {
+            const row = document.createElement("tr");
+
+            if (timetable[i][0] === today) {
+                row.className = "today";
+            }
+
+            for (let j = 0; j < timetable[i].length; j++) {
+                const cell = document.createElement("td");
+                cell.textContent = timetable[i][j];
+                row.appendChild(cell);
+            }
+
+            tableBody.appendChild(row);
+        }
+
+        const total = attendance.present + attendance.absent + attendance.leave;
+
+        document.getElementById("present").textContent = attendance.present;
+        document.getElementById("absent").textContent = attendance.absent;
+        document.getElementById("leave").textContent = attendance.leave;
+
+        if (total > 0) {
+            const presentPercent = (attendance.present / total) * 100;
+            const absentPercent = (attendance.absent / total) * 100;
+            const absentEnd = presentPercent + absentPercent;
+
+            document.getElementById("percent").textContent = Math.round(presentPercent) + "%";
+
+            document.getElementById("ring").style.background =
+                "conic-gradient(#2e9e6a 0% " + presentPercent + "%, " +
+                "#d9534f " + presentPercent + "% " + absentEnd + "%, " +
+                "#f0ad4e " + absentEnd + "% 100%)";
+        } else {
+            document.getElementById("percent").textContent = "0%";
+            document.getElementById("ring").style.background = "#d5dce6";
+        }
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Lectures | Student Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Amaranth;
+            background: #f0f4ff;
+            color: #2d3748;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: rgb(4, 4, 63);
+            color: white;
+            text-align: center;
+            padding: 25px 20px 40px;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .subject-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .subject-btn {
+            padding: 18px 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 14px;
+            background: white;
+            color: #4a5568;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .subject-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .subject-btn.active {
+            color: white;
+        }
+
+        .video-panel {
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            min-height: 250px;
+            --accent: #667eea;
+        }
+
+        .welcome {
+            text-align: center;
+            padding: 50px 0;
+            color: #718096;
+        }
+
+        .welcome h2 {
+            margin-bottom: 10px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #subjectTitle {
+            color: var(--accent);
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .video-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+        }
+
+        .player-box video {
+            width: 100%;
+            border-radius: 12px;
+            background: black;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .player-box h3 {
+            margin-top: 12px;
+            color: #2d3748;
+        }
+
+        .playlist {
+            display: grid;
+            gap: 12px;
+            align-content: start;
+        }
+
+        .lecture-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            background: #f7f9ff;
+            border: 2px solid transparent;
+            border-left: 6px solid var(--accent);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .lecture-card:hover {
+            transform: translateX(4px);
+            background: #eef2ff;
+        }
+
+        .lecture-card.playing {
+            border-color: var(--accent);
+            background: #eef2ff;
+        }
+
+        .play-icon {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .lecture-info h4 {
+            font-size: 1rem;
+            margin-bottom: 3px;
+        }
+
+        .lecture-info span {
+            font-size: 0.85rem;
+            color: #718096;
+        }
+
+        .nav {
+            background: grey;
+            padding: 10px 20px 10px 20px;
+            border-radius: 20px;
+            color: white;
+            display: flex;
+            align-items: center;
+            /* position: relative; */
+            position: relative;
+            bottom: 20px;
+            /* Distance from the bottom edge */
+            left: 50%;
+            transform: translateX(-50%);
+            /* margin-left: auto;
+            margin-right: auto; */
+            margin-bottom: 20px;
+            box-shadow: 0 12px 30px #7564e533;
+            max-width: 450px;
+            justify-content: center;
+            text-align: justify;
+            gap: 0px;
+            transition: box-shadow 0.3s ease-in-out;
+        }
+
+        .nav button {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 40px;
+            /* padding: 10px 20px; */
+            margin: 0px 15px;
+            cursor: pointer;
+            transition: background 0.2s ease-in;
+            border-radius: 10px;
+
+        }
+
+        .btn:hover {
+            background: #252a79;
+            border-radius: 10px;
+            /* border: 1px solid #4CAF50; */
+        }
+
+        .nav:hover {
+            box-shadow: 0 12px 30px #29292a;
+            transition: box-shadow 0.3s ease-in-out;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>🎬 Video Lectures</h1>
+        <p>Pick a subject, then click a lecture to watch it</p>
+    </header>
+
+    <main class="container">
+
+
+        <section class="subject-buttons">
+            <button class="subject-btn" data-subject="programming">💻 Programming Fundamentals</button>
+            <button class="subject-btn" data-subject="ict">🖥️ ICT</button>
+            <button class="subject-btn" data-subject="islamiyat">🕌 Islamiyat</button>
+            <button class="subject-btn" data-subject="physics">⚛️ Physics</button>
+            <button class="subject-btn" data-subject="maths">➗ Maths</button>
+            <button class="subject-btn" data-subject="pakstudies">🇵🇰 Pakistan Studies</button>
+        </section>
+
+
+        <section class="video-panel" id="videoPanel">
+
+            <div class="welcome" id="welcome">
+                <h2>👆 Choose a subject</h2>
+                <p>Click any button above to see its video lectures.</p>
+            </div>
+            <div id="videoContent" class="hidden">
+                <h2 id="subjectTitle"></h2>
+
+                <div class="video-layout">
+
+
+                    <div class="player-box">
+                        <video id="player" controls></video>
+                        <h3 id="nowPlaying"></h3>
+                    </div>
+
+                    <div class="playlist" id="playlist"></div>
+
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <section class=nav>
+        <button class="btn" onclick="window.location.href = 'homepg.html' ">🏠︎</button>
+        <button class="btn" onclick="window.location.href = 'ABOUT.html' ">𝓲</button>
+        <button class="btn" onclick="window.location.href = 'cgpa_calculator_page.html' ">⌨</button>
+        <button class="btn" onclick="window.location.href = 'vid.html' " >❄</button>
+        <button class="btn" onclick="window.location.href = 'notes.html' ">🗎</button>
+        <button class="btn" onclick="window.location.href = 'Login_page.html' ">❖</button>
+    </section>
+    <script>
+        const demoVideos = [
+            "https://www.w3schools.com/html/mov_bbb.mp4",
+            "https://www.w3schools.com/html/movie.mp4",
+            "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+        ];
+
+        const subjects = {
+            programming: {
+                title: "💻 Programming Fundamentals",
+                color: "#3182ce",
+                videos: [
+                    { title: "Lecture 1: Introduction to Programming", teacher: "Demo Teacher", src: demoVideos[0] },
+                    { title: "Lecture 2: Variables and Data Types", teacher: "Demo Teacher", src: demoVideos[1] },
+                    { title: "Lecture 3: Loops and Conditions", teacher: "Demo Teacher", src: demoVideos[2] }
+                ]
+            },
+
+            ict: {
+                title: "🖥️ ICT",
+                color: "#38a169",
+                videos: [
+                    { title: "Lecture 1: Hardware and Software", teacher: "Demo Teacher", src: demoVideos[0] },
+                    { title: "Lecture 2: Input and Output Devices", teacher: "Demo Teacher", src: demoVideos[1] },
+                    { title: "Lecture 3: The Internet and Safety", teacher: "Demo Teacher", src: demoVideos[2] }
+                ]
+            },
+
+            islamiyat: {
+                title: "🕌 Islamiyat",
+                color: "#2f855a",
+                videos: [
+                    { title: "Lecture 1: Five Pillars of Islam", teacher: "Demo Teacher", src: demoVideos[0] },
+                    { title: "Lecture 2: Articles of Faith", teacher: "Demo Teacher", src: demoVideos[1] },
+                    { title: "Lecture 3: The Hijrah", teacher: "Demo Teacher", src: demoVideos[2] }
+                ]
+            },
+
+            physics: {
+                title: "⚛️ Physics",
+                color: "#dd6b20",
+                videos: [
+                    { title: "Lecture 1: Speed and Motion", teacher: "Demo Teacher", src: demoVideos[0] },
+                    { title: "Lecture 2: Newton's Laws", teacher: "Demo Teacher", src: demoVideos[1] },
+                    { title: "Lecture 3: Electricity and Ohm's Law", teacher: "Demo Teacher", src: demoVideos[2] }
+                ]
+            },
+
+            maths: {
+                title: "➗ Maths",
+                color: "#805ad5",
+                videos: [
+                    { title: "Lecture 1: BODMAS and Basics", teacher: "Demo Teacher", src: demoVideos[0] },
+                    { title: "Lecture 2: Pythagoras Theorem", teacher: "Demo Teacher", src: demoVideos[1] },
+                    { title: "Lecture 3: Quadratic Equations", teacher: "Demo Teacher", src: demoVideos[2] }
+                ]
+            },
+
+            pakstudies: {
+                title: "🇵🇰 Pakistan Studies",
+                color: "#276749",
+                videos: [
+                    { title: "Lecture 1: The Allahabad Address", teacher: "Demo Teacher", src: demoVideos[0] },
+                    { title: "Lecture 2: The Pakistan Resolution", teacher: "Demo Teacher", src: demoVideos[1] },
+                    { title: "Lecture 3: Independence in 1947", teacher: "Demo Teacher", src: demoVideos[2] }
+                ]
+            }
+        };
+
+        const buttons = document.querySelectorAll(".subject-btn");
+        const panel = document.getElementById("videoPanel");
+        const welcome = document.getElementById("welcome");
+        const videoContent = document.getElementById("videoContent");
+        const subjectTitle = document.getElementById("subjectTitle");
+        const player = document.getElementById("player");
+        const nowPlaying = document.getElementById("nowPlaying");
+        const playlist = document.getElementById("playlist");
+
+        function showSubject(subjectKey) {
+            const subject = subjects[subjectKey];
+
+            welcome.classList.add("hidden");
+            videoContent.classList.remove("hidden");
+
+            subjectTitle.textContent = subject.title;
+            panel.style.setProperty("--accent", subject.color);
+
+            buttons.forEach(function (btn) {
+                btn.classList.remove("active");
+                if (btn.dataset.subject === subjectKey) {
+                    btn.classList.add("active");
+                    btn.style.background = subject.color;
+                } else {
+                    btn.style.background = "";
+                }
+            });
+
+            playlist.innerHTML = "";
+            subject.videos.forEach(function (video, index) {
+                const card = makeLectureCard(video, index, subject.videos);
+                playlist.appendChild(card);
+            });
+
+            loadVideo(subject.videos[0], 0, false);
+        }
+
+        function makeLectureCard(video, index, allVideos) {
+            const card = document.createElement("div");
+            card.className = "lecture-card";
+
+            card.innerHTML =
+                '<div class="play-icon">▶</div>' +
+                '<div class="lecture-info">' +
+                "<h4>" + video.title + "</h4>" +
+                "<span>👨‍🏫 " + video.teacher + "</span>" +
+                "</div>";
+
+            card.addEventListener("click", function () {
+                loadVideo(video, index, true);
+            });
+
+            return card;
+        }
+
+        function loadVideo(video, index, shouldPlay) {
+            player.src = video.src;
+            nowPlaying.textContent = video.title;
+
+            const cards = document.querySelectorAll(".lecture-card");
+            cards.forEach(function (card, i) {
+                if (i === index) {
+                    card.classList.add("playing");
+                } else {
+                    card.classList.remove("playing");
+                }
+            });
+
+            if (shouldPlay) {
+                player.play();
+            }
+        }
+
+        buttons.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                player.pause();
+                showSubject(btn.dataset.subject);
+            });
+        });
+    </script>
+</body>
+
+</html>

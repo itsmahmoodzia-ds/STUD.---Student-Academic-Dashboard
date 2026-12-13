@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            font-family: Amaranth;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f4f6fb;
+            min-height: 100vh;
+            padding: 0;
+            margin: 0;
+        }
+
+        .login-box {
+            width: 500px;
+            padding: 40px;
+            position: absolute;
+            top: 50%;             
+            left: 50%;                                       
+            transform: translate(-50%, -50%);
+            background: rgb(4, 4, 63);
+            text-align: center;
+            box-shadow: 0 12px 30px #7564e533;
+            border-radius: 20px;
+        }
+
+        .login-box h1 {
+            color: #fff;
+            margin-bottom: 30px;
+            pointer-events: none;
+        }
+
+        .textbox {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .textbox input {
+            width: 100%;
+            padding: 10px;
+            background: #f4f6fb;
+            border: none;
+            border-radius: 10px;
+            outline: none;
+            color: #333;
+            font-size: 18px;
+        }
+
+        .btn {
+            width: 50%;
+            background: grey;
+            border: none;
+            border-radius: 10px;
+            padding: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            color: #fff;
+        }
+        .header{
+            text-align: center;
+            padding-top: 50px;
+            position: absolute;
+            top: 20%;
+            left :5%;
+            color: rgb(4, 4, 63);
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+        .header p{
+            color: grey;
+        }
+        .header span{
+            color: rgb(4, 4, 63);
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>STUD.</h1>
+        <p>Hello. Welcome To <span><strong>STUD.</strong></span></p>
+    </div>
+    <div class="login-box">
+        <h1>Login</h1>
+        <!-- <form action="login.php" method="post"> -->
+            <div class="textbox">
+                <input type="text" placeholder="Username" name="username" required>
+            </div>
+            <div class="textbox">
+                <input type="password" placeholder="Password" name="password" required>
+            </div>
+            <input type="submit" class="btn" onclick = 'login_func()' value="Login">
+            
+    </div>
+
+
+    <script>
+        function login_func() {
+            var username = document.getElementsByName("username")[0].value;
+            var password = document.getElementsByName("password")[0].value;
+
+            if (username === "mango123" && password === "676767") {
+                alert("Login successful!");
+                window.location.href = 'homepg.html' ;
+
+            } else {
+                alert("Invalid username or password.");
+            }
+        }
+        </script>
+</body>
+</html>
